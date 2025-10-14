@@ -1,0 +1,248 @@
+Great — let’s translate the requirements in your image into detailed test cases with clear steps and expected results.
+
+
+---
+
+✅ Test Cases for Fact.CommissionPayments Table
+
+1. Verify Fact.CommissionPayments Table Creation
+
+Test Case ID: TC_001
+Precondition: Database access to InformationMart schema.
+Steps:
+
+1. Check if the table Fact.CommissionPayments exists in the InformationMart fact schema.
+
+
+2. Verify columns and structure match the data model.
+
+
+3. Confirm it’s system-versioned.
+Expected Result:
+
+
+
+The table is created successfully in the fact schema.
+
+System-versioning is enabled (retains historical data).
+
+
+
+---
+
+2. Verify Historical Data Retention
+
+Test Case ID: TC_002
+Precondition: System-versioned table created.
+Steps:
+
+1. Insert a record in Fact.CommissionPayments.
+
+
+2. Update the same record (e.g., modify commission amount).
+
+
+3. Query the historical data.
+Expected Result:
+
+
+
+Historical version of the record is retained with correct ValidFrom and ValidTo timestamps.
+
+
+
+---
+
+🧾 Commissionable Event Scenarios
+
+
+---
+
+3. Purchase of Policy — Create New Commission Payment
+
+Test Case ID: TC_003
+Steps:
+
+1. Perform a new policy purchase transaction.
+
+
+2. Verify if a commissionable event is triggered.
+
+
+3. Check if a new record is created in Fact.CommissionPayments.
+Expected Result:
+
+
+
+A new commission payment record is created with correct policy, agent, amount, and date details.
+
+
+
+---
+
+4. Premium-Bearing Edit of Commissionable Policy
+
+Test Case ID: TC_004
+Steps:
+
+1. Edit an existing policy that impacts the premium (e.g., change sum insured).
+
+
+2. Verify the event trigger for commission recalculation.
+
+
+3. Check if the existing record in Fact.CommissionPayments is updated.
+Expected Result:
+
+
+
+The related commission payment record is updated with the revised commission amount.
+
+Historical data of the previous commission remains available.
+
+
+
+---
+
+5. Creation of Standalone Commission Structure
+
+Test Case ID: TC_005
+Steps:
+
+1. Create a new standalone commission structure (not tied to a specific policy).
+
+
+2. Observe commission payment updates.
+Expected Result:
+
+
+
+Existing commission payment records are updated per the new commission structure configuration.
+
+
+
+---
+
+6. Creation of Policy-Based Commission Structure
+
+Test Case ID: TC_006
+Steps:
+
+1. Create a policy-based commission structure.
+
+
+2. Check if system identifies policies needing retroactive commission.
+
+
+3. Validate that new payment records are created for those policies.
+Expected Result:
+
+
+
+Retroactive commission payments are created for eligible policies.
+
+Records reflect correct linkage to the new structure.
+
+
+
+---
+
+7. Edit of Commission Structure
+
+Test Case ID: TC_007
+Steps:
+
+1. Edit an existing commission structure (e.g., change percentage rate).
+
+
+2. Verify recalculation of associated commission payments.
+Expected Result:
+
+
+
+All commission payments linked to the modified structure are adjusted accordingly.
+
+Updated values appear in Fact.CommissionPayments.
+
+
+
+---
+
+8. Creation of Association Relationship
+
+Test Case ID: TC_008
+Steps:
+
+1. Create a new association relationship (e.g., link agent or partner with policies).
+
+
+2. Check if commission payments are generated for applicable policies.
+Expected Result:
+
+
+
+Commission payments are created for all policies under that association.
+
+
+
+---
+
+9. Edit of Association Relationship
+
+Test Case ID: TC_009
+Steps:
+
+1. Modify an existing association relationship (e.g., change agent or hierarchy).
+
+
+2. Verify commission recalculation for impacted policies.
+Expected Result:
+
+
+
+Commission payments are created or modified for all affected policies.
+
+Historical records remain traceable.
+
+
+
+---
+
+10. Negative Scenario — Invalid Commission Structure
+
+Test Case ID: TC_010
+Steps:
+
+1. Try creating a commission structure with invalid parameters (e.g., negative rate, missing ID).
+Expected Result:
+
+
+
+System should reject the creation and show a validation error message.
+
+No commission records should be created.
+
+
+
+---
+
+11. Data Integrity Validation
+
+Test Case ID: TC_011
+Steps:
+
+1. Check referential integrity between Fact.CommissionPayments and dimension tables (Policy, Agent, CommissionStructure).
+Expected Result:
+
+
+
+Foreign keys and relationships are maintained properly.
+
+No orphan records exist.
+
+
+
+---
+
+Would you like me to convert these into a tabular Excel format (columns: Test Case ID | Scenario | Steps | Expected Result | Actual Result | Status)?
+I can also generate a downloadable .xlsx file for you.
