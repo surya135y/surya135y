@@ -1,0 +1,145 @@
+{
+  "$schema": "https://example.invalid/qe-config.schema.json",
+  "ado": {
+    "organization": "https://dev.azure.com/your-organization",
+    // "organization": "https://dev.azure.com/bhsiorg"
+    "project": "your-project",
+    "areaPath": "your-project\\Team Area",
+    "iterationPath": "your-project\\Sprint 01",
+    // "iterationPath": "the-resource\\Milestone 7 Multiline Opportunities\\Sprint 20_MO"
+    "defaultTags": [
+      "AI-Assisted",
+      "QE-Framework"
+    ],
+    "changeTracking":
+      {
+        "_comment": "HOW THIS team marks requirement changes inside an ADO work item's rich-text fields (Description, Acceptance Criteria). The bug-hunter (bug-hunting.instructions.md §1) reads this to tell current requirements from obsolete ones. Teams differ - edit the markers below to match your team's convention. Each marker is matched against the RAW field HTML, not the rendered text.",
+        "enabled": true,
+        "removedMarkers": [
+          "strikethrough",
+          "<s>",
+          "<strike>",
+          "text-decoration:line-through"
+        ],
+        "addedOrChangedMarkers": [
+          "background:yellow",
+          "background-color:yellow",
+          "<mark>"
+        ],
+        "ignoreColorsAsStyling": [
+          "background:white",
+          "background:#fff",
+          "background:rgb(217, 217, 217)"
+        ],
+         "note": "RemovedMarkers => requirement is obsolete; do NOT flag code for not implementing it. addedOrChangedMarkers => requirement is new/changed. in-scope and high-risk. ignoreColorsAsStyling => background colours that are mere table/cell styling, not 'highlighted' hits."
+      }
+  },
+  "db": {
+    "defaultConnection": "qa-readonly",
+    "readOnlyByDefault": true
+  },
+  "report": {
+    "passRateTarget": 90,
+    "severityThresholds": {
+      "blockingOpenS1": 0,
+      "blockingOpenS2": 2
+    }
+  },
+  "ui": {
+    "_comment": "Single editable source for the bug-hunter's static UI, responsiveness, and accessibility audit. The design-system PDF remains authoritative for colours and spacing not listed here.",
+    "designSystemSource": "./artifacts/Design-System-for-Resource2.0.pdf",
+    "responsiveness": {
+      "browsers": [
+        "Edge",
+        "Chrome"
+      ],
+      "os": [
+        "Windows desktop"
+      ],
+      "resolutions": [
+        "1366x768",
+        "1920x1080",
+        "2560x1440"
+      ],
+      "windowScaling": [
+        "100%",
+        "125%",
+        "150%",
+        "175%",
+        "200%"
+      ],
+      "browserZoom": [
+        "90-200%"
+      ],
+      "multiMonitorMixedDpi": true
+    },
+    "designTokens": {
+      "_note": "Partial values extracted from the design-system PDF; verify or extend against the source. The PDF remains authoritative for colours and spacing not listed here.",
+      "cornerRadiusPx": 4,
+      "fonts": {
+        "labelPx": 14,
+        "buttonPx": 12,
+        "weights": [
+          "Regular",
+          "Medium",
+          "SemiBold",
+          "Bold"
+        ]
+      },
+      "colors": {
+        "bodyText": "#212529",
+        "labelText": "#333333",
+        "black": "#000000"
+      },
+      "buttonStyles": [
+        "Filled (Primary)",
+        "Outlined (Secondary)",
+        "Border-only (Tertiary)"
+      ],
+      "dashedLinePx": 5
+    },
+    "accessibilityTarget": "WCAG 2.1 AA"
+  },
+  "qa": {
+    "testManagement": {
+      "frameworks": [
+        "Manual",
+        "API",
+        "UI Automation",
+        "BDD"
+      ],
+      "defaultPriority": "P2",
+      "traceabilityRequired": true
+    },
+    "testDesign": {
+      "includePositiveNegative": true,
+      "boundaryValueAnalysis": true,
+      "equivalencePartitioning": true,
+      "stateTransitionTesting": true,
+      "rolePermissionTesting": true,
+      "accessibilityTesting": true,
+      "crossBrowserTesting": true
+    },
+    "bugReporting": {
+      "requiredFields": [
+        "Title",
+        "Environment",
+        "StepsToReproduce",
+        "ExpectedResult",
+        "ActualResult",
+        "Severity",
+        "Priority",
+        "Evidence",
+        "RequirementReference"
+      ],
+      "autoAssign": false,
+      "autoClose": false
+    },
+    "dataProtection": {
+      "redactSecrets": true,
+      "redactPasswords": true,
+      "redactTokens": true,
+      "avoidProductionPersonalData": true
+    }
+  }
+}
